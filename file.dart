@@ -1016,7 +1016,22 @@ class _FileViewerPageState extends State<FileViewerPage> {
     }
 
     if (_isPdf) {
-      return PdfViewer.file(widget.path);
+      return PdfViewer.file(
+        widget.path,
+        params: PdfViewerParams(
+          errorBannerBuilder: (context, error, _, _) {
+            return Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(16),
+                child: SelectableText(
+                  'Impossibile aprire il PDF.\n\n$error',
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            );
+          },
+        ),
+      );
     }
 
     if (_isMarkdown && !_editable) {
