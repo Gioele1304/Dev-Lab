@@ -1018,9 +1018,14 @@ class _FileViewerPageState extends State<FileViewerPage> {
     if (_isPdf) {
       return PdfDocumentViewBuilder.file(
         widget.path,
-        builder: (context, document) => PdfViewer(
-          PdfDocumentRefDirect(document, autoDispose: false),
-        ),
+        builder: (context, document) {
+          if (document == null) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          return PdfViewer(
+            PdfDocumentRefDirect(document, autoDispose: false),
+          );
+        },
         errorBuilder: (context, error, _) => Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(16),
