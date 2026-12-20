@@ -1,0 +1,37 @@
+name: pocket_dev_lab
+description: Dev-Lab — archivio offline per progetti e file tecnici.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  archive: ^4.7.1
+  file_picker: ^13.6.3
+  flutter_colorpicker: ^1.1.0
+  flutter_markdown_plus: ^1.1.0
+  http: ^1.2.2
+  path: ^1.9.0
+  path_provider: ^2.1.5
+  pdfrx: ^3.7.1
+  shared_preferences: ^2.3.5
+  sqflite: ^2.4.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/dev_lab_icon.png
+
+flutter_launcher_icons:
+  android: true
+  image_path: assets/dev_lab_icon.png
+  min_sdk_android: 21
